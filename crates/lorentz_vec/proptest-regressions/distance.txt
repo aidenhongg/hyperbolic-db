@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 8c5e7f9be26d9e235494ce091ca146e8783fd5801212a6bea71c3f36e8174fee # shrinks to spatial_x = [-73.918239038553, 98.08114931095257, 65.3228293320767], spatial_y = [-98.34346283413315, 7.874025139436455, -88.04343637941504], pad = 1

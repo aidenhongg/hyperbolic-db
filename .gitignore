@@ -1,0 +1,38 @@
+# Rust / build artifacts
+/target/
+**/target/
+.cargo/
+**/.cargo/
+Cargo.lock
+
+# Python caches and envs
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local caches / notebooks / generated datasets
+.cache/
+**/.cache/
+.plans/
+**/.plans/
+
+data/
+**/data/
+
+# Logs and temp
+*.log
+*.tmp
+*.swp
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

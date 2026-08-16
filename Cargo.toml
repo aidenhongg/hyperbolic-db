@@ -1,0 +1,22 @@
+[workspace]
+members = [
+    "crates/lorentz_vec",
+    "crates/hdb_index",
+    "crates/hdb_index-python",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+rust-version = "1.75"
+license = "MIT OR Apache-2.0"
+
+# Release profile uses full LTO. Promoted from thin under Phase-8 bench
+# evidence: cross-crate inlining gains (5–10% on hot paths in this crate, the
+# inner-product loop in particular, plus ~3–5% additional on top of thin) for
+# roughly 2× the link time of thin — at the workspace's current size that's
+# still seconds, negligible.
+# Dev profile is left at defaults so property-test iteration stays fast.
+# See `.plans/lorentz_vec.md` "Open TODOs" for context.
+[profile.release]
+lto = true

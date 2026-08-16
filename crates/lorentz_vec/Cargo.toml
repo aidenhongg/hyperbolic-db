@@ -1,0 +1,57 @@
+[package]
+name = "lorentz_vec"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Numerically stable Lorentz-model hyperbolic metric primitives for HDB-V1."
+publish = false
+# Don't autodiscover bench files — `benches/common.rs` is shared helpers
+# pulled in via `#[path = "common.rs"] mod common;` from each real bench
+# target, NOT a bench itself. The explicit `[[bench]]` entries below pick
+# what actually runs.
+autobenches = false
+
+[dependencies]
+bytemuck = { version = "1", features = ["extern_crate_alloc"] }
+serde = { version = "1", features = ["derive"], optional = true }
+
+[features]
+default = []
+serde = ["dep:serde"]
+
+[dev-dependencies]
+criterion = { version = "0.5", default-features = false, features = ["cargo_bench_support"] }
+proptest = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Phase 8 — persistent criterion benches. Each target is its own bench file
+# under `benches/`. Run a specific group with `cargo bench --bench <name>` or
+# filter with `cargo bench -- <pattern>`. Targets:
+#
+#   single_query    — per-call latency for distance_*, exp_map, log_map,
+#                     parallel_transport, training::log_map_strict.
+#                     Sweeps dim ∈ {8, 32, 128, 512} × storage ∈ {f32, f64}.
+#   batch           — distance_batch throughput across N candidates ∈
+#                     {16, 64, 256, 1024, 4096} at dim=128, both storage
+#                     tiers. Reports per-element ns via Throughput::Elements.
+#   inner_dispatch  — hybrid-dispatcher routing comparison. distance_fast
+#                     at dim=128 with symmetric (stable route) vs asymmetric
+#                     (naive route) inputs, both storage tiers. Drives the
+#                     `inner::neg_inner_minus_one` THRESHOLD-arm-drop bench
+#                     signal in `.plans/lorentz_vec.md` Open TODOs.
+#
+# `harness = false` so each file owns its own `criterion_main!`. The benches
+# are dev-only — they ship no code into the published library.
+[[bench]]
+name = "single_query"
+harness = false
+
+[[bench]]
+name = "batch"
+harness = false
+
+[[bench]]
+name = "inner_dispatch"
+harness = false

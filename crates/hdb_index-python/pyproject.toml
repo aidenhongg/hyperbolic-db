@@ -1,0 +1,12 @@
+[build-system]
+requires = ["maturin>=1.2"]
+build-backend = "maturin"
+
+[tool.maturin]
+bindings = "pyo3"
+name = "hdb_index"
+strip = false
+
+[project]
+name = "hdb_index"
+dependencies = ["numpy"]

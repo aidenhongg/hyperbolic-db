@@ -1,0 +1,16 @@
+[package]
+name = "hdb_index_python"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.19", features = ["extension-module", "auto-initialize"] }
+hdb_index = { path = "../hdb_index" }
+lorentz_vec = { path = "../lorentz_vec" }
+
+#[package.metadata.maturin]
+# name = "hdb_index"
+# requires-dist = ["numpy"]
